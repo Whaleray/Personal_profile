@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Github, Layers, Mail, Radio, Sparkles } from "lucide-react";
@@ -20,8 +20,12 @@ const TONE_BADGE = {
 };
 
 export function JourneyAndStack() {
-  const { motionEnabled, sonarCount, incrementSonar } = useSiteStore();
+  const { motionEnabled, sonarCount, hydrateSonar, incrementSonar } = useSiteStore();
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    void hydrateSonar();
+  }, [hydrateSonar]);
 
   const copyEmail = () => {
     navigator.clipboard?.writeText(PROFILE.email);
