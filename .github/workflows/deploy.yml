@@ -34,6 +34,8 @@ jobs:
         run: npm ci
 
       - name: Build static export
+        env:
+          NEXT_PUBLIC_SIGNAL_API: ${{ vars.NEXT_PUBLIC_SIGNAL_API }}
         run: npm run build
 
       - name: Add .nojekyll

@@ -1,0 +1,9 @@
+name = "whaleray-signal-counter"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# 部署前请先运行一次：npx wrangler kv namespace create SIGNALS_KV
+# 然后把返回的 id 填到下面：
+[[kv_namespaces]]
+binding = "SIGNALS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
