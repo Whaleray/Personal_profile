@@ -48,7 +48,8 @@ export const PROFILE = {
   role: "Undergraduate at Nanjing University · RoboMaster Vision",
   status: "Open to AI, Computer Vision & Robotics",
   location: "Nanjing, China",
-  email: "261830131@smail.nju.edu.cn",
+  // Assembled at runtime to avoid plain-text email scraping from static source.
+  email: ["261830131", "smail.nju.edu.cn"].join("@"),
   githubUrl: "https://github.com/Whaleray",
   bio: "Freshman at Nanjing University and member of the RoboMaster Vision team. Building small experiments in computer vision, deep learning, and LLM agents while documenting coursework notes in public.",
   heroMetrics: [

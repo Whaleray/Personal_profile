@@ -17,4 +17,4 @@ Open `http://localhost:3000`.
 - **Focus Areas (Three Pillars)**: Vision & Robotics, AI & Agents, Coursework & Notes — click to jump and filter.
 - **Technical Practice**: `Mini-rsi-coder`, `learn-opencv`, `learn-pytorch` with card/index view toggle.
 - **Study Notes & Coursework**: `CS231n-notes`, `cs61a`, `CPL-Notes`.
-- **Tools & Stack + Direct Contact**: Email (`261830131@smail.nju.edu.cn`) with one-click copy and GitHub links.
+- **Tools & Stack + Direct Contact**: Email contact (obfuscated in source to deter scrapers) with one-click copy and GitHub links.
