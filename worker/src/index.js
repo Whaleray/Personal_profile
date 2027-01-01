@@ -17,6 +17,7 @@ function corsHeaders(origin) {
     "Access-Control-Allow-Headers": "Content-Type",
     "Cache-Control": "no-store",
     "Content-Type": "application/json; charset=utf-8",
+    "Vary": "Origin",
   };
 }
 
@@ -39,6 +40,10 @@ export default {
     }
 
     if (request.method === "POST" && (url.pathname === "/hit" || url.pathname === "/signal")) {
+      if (!ALLOWED_ORIGINS.includes(origin)) {
+        return new Response(JSON.stringify({ error: "Forbidden origin" }), { status: 403, headers });
+      }
+      // shortcut: KV get+put is non-atomic under high concurrency; upgrade to Durable Objects if traffic grows.
       const raw = await env.SIGNALS_KV.get(key);
       const next = (Number.parseInt(raw || "0", 10) || 0) + 1;
       await env.SIGNALS_KV.put(key, String(next));
